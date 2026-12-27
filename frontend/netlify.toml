@@ -1,0 +1,42 @@
+# Netlify Configuration for TrustShift React Frontend
+# Set Netlify "Base directory" to `frontend` when deploying from the repository root,
+# or deploy the `frontend` folder directly.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Optional same-origin API proxy (recommended if you want first-party session cookies):
+# Replace https://YOUR-BACKEND-DOMAIN with your deployed Flask backend URL and uncomment.
+# If using this proxy, leave VITE_API_BASE_URL unset (or set to /api).
+#
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://YOUR-BACKEND-DOMAIN/api/:splat"
+#   status = 200
+#   force = true
+
+# SPA client-side routing fallback so /login, /register, /dashboard, /results/:id, etc.
+# work properly on direct visits and page refreshes.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Security headers for static frontend assets
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# Immutable caching for Vite-hashed build assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

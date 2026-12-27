@@ -1,0 +1,55 @@
+# Dependencies & virtual environments
+node_modules/
+frontend/node_modules/
+backend/.venv/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Environment variables, keys & secrets
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/database/.dev_secret_key
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local databases & SQLite sidecar files
+backend/database/*.db
+backend/database/*.db-*
+backend/database/*.sqlite
+backend/database/*.sqlite3
+*.db
+*.sqlite
+*.sqlite3
+
+# Build outputs & hosting state
+dist/
+frontend/dist/
+.netlify/
+frontend/.netlify/
+coverage/
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

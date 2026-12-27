@@ -1,0 +1,99 @@
+{
+  "trained": true,
+  "selected_model": "Random Forest",
+  "dataset_file": "dataset.csv",
+  "dataset_label": "Synthetic starter BEC/legitimate dataset (80 samples) \u2014 replace with a real enterprise corpus for production accuracy",
+  "is_synthetic_starter": true,
+  "total_samples": 80,
+  "train_samples": 60,
+  "test_samples": 20,
+  "class_distribution": {
+    "legitimate": 40,
+    "bec_phishing": 40
+  },
+  "vocabulary_size": 1124,
+  "trained_at": "2026-12-24T05:57:32.849297+00:00",
+  "model_comparison": {
+    "Logistic Regression": {
+      "accuracy": 0.9,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1_score": 0.9091,
+      "confusion_matrix": [
+        [
+          8,
+          2
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "legitimate (0)",
+        "bec_phishing (1)"
+      ]
+    },
+    "Random Forest": {
+      "accuracy": 0.95,
+      "precision": 0.9091,
+      "recall": 1.0,
+      "f1_score": 0.9524,
+      "confusion_matrix": [
+        [
+          9,
+          1
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "legitimate (0)",
+        "bec_phishing (1)"
+      ]
+    },
+    "Multinomial Naive Bayes": {
+      "accuracy": 0.85,
+      "precision": 0.7692,
+      "recall": 1.0,
+      "f1_score": 0.8696,
+      "confusion_matrix": [
+        [
+          7,
+          3
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "legitimate (0)",
+        "bec_phishing (1)"
+      ]
+    }
+  },
+  "selected_metrics": {
+    "accuracy": 0.95,
+    "precision": 0.9091,
+    "recall": 1.0,
+    "f1_score": 0.9524,
+    "confusion_matrix": [
+      [
+        9,
+        1
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "legitimate (0)",
+      "bec_phishing (1)"
+    ]
+  },
+  "disclaimer": "Metrics reflect performance on the held-out split of the configured dataset only. If using the synthetic starter dataset, scores are NOT representative of real-world enterprise email traffic and should be retrained on a verified labelled corpus."
+}

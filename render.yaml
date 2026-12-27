@@ -1,0 +1,28 @@
+# Render Blueprint for TrustShift Flask Backend
+# Deploy from the trustshift repository root.
+# Frontend is deployed on Netlify at https://trustshift-app.netlify.app
+
+services:
+  - type: web
+    name: trustshift-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: https://trustshift-app.netlify.app
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: SESSION_COOKIE_SAMESITE
+        value: "None"
+      - key: MAX_CONTENT_LENGTH_MB
+        value: "2"
+      - key: PYTHON_VERSION
+        value: 3.11.9
